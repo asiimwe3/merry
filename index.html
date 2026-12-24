@@ -149,7 +149,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
 
     <p class="to">A message for</p>
     <h1 class="who" id="who">Friend</h1>
-    <p class="from" id="from" style="display:none">With love from <b id="fromName"></b></p>
+    <p class="from" id="from" style="display:none">From <b id="fromName"></b></p>
     <p class="wish">Merry Christmas<span>&amp; a Happy New Year</span></p>
 
     <div class="orn" aria-hidden="true"><span></span>
@@ -190,12 +190,12 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
     <button class="x" id="closeShare" aria-label="Close">&times;</button>
     <div class="grab"></div>
     <h2>&#127873; Send your card</h2>
-    <p class="sub">Add the names, and each person gets their own card with your name on it.</p>
+    <p class="sub">Add the receiver names below. Each person gets their own card, signed by you.</p>
 
-    <label class="lbl" for="senderInp">Your name</label>
-    <input class="inp" id="senderInp" type="text" placeholder="e.g. Isaq" maxlength="24" autocomplete="off">
+    <label class="lbl" for="senderInp">Signing as</label>
+    <input class="inp" id="senderInp" type="text" placeholder="Derick Asiimwe, CEO DeryCode" maxlength="40" autocomplete="off">
 
-    <label class="lbl" for="namesInp">Who are you sending to?</label>
+    <label class="lbl" for="namesInp">Receiver names</label>
     <textarea class="inp" id="namesInp" placeholder="One name per line, or separated by commas&#10;Mama&#10;Tracy&#10;Uncle Peter"></textarea>
     <p class="hint">Paste as many names as you like. WhatsApp sends one at a time, so you tap each person.</p>
 
@@ -220,17 +220,17 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
   var brandKey = (q.get('b')||'derycode').toLowerCase();
   var clean = function(v,n){ return (v||'').replace(/[<>&"'`]/g,'').trim().slice(0,n||28); };
   var name = clean(q.get('n')||q.get('name'));
-  var sender = clean(q.get('s')||q.get('from'),24);
+  var sender = clean(q.get('s')||q.get('from'),40);
   var skipGate = q.get('skipgate')==='1';
   var openShare = q.get('share')==='1';
 
   var BRANDS = {
-    derycode:{name:'DeryCode Technologies',tag:'Digital systems built in Uganda',logo:'assets/derycode-logo.png',
+    derycode:{sender:'Derick Asiimwe, CEO DeryCode',name:'DeryCode Technologies',tag:'Digital systems built in Uganda',logo:'assets/derycode-logo.png',
       msg:'Wishing you a peaceful Christmas and a 2026 that grows. From all of us at DeryCode, thank you for trusting us with your systems this year.',
       wa:'256762306675',waLabel:'WhatsApp us',tel:'+256735268937',callLabel:'Call 0735 268 937',
       site:'https://derycode.online',siteLabel:'Visit derycode.online',
       pills:['Fort Portal, Uganda','Support on WhatsApp','Built and run by us'],foot:'Wishing you a healthy & happy 2026'},
-    peters:{name:'Peters Medicare Services',tag:'Quality, Affordable & Patient-Centered Healthcare',logo:'assets/pms-logo.jpg',
+    peters:{sender:'Derick Asiimwe',name:'Peters Medicare Services',tag:'Quality, Affordable & Patient-Centered Healthcare',logo:'assets/pms-logo.jpg',
       msg:'Wishing you and your loved ones a season filled with good health, peace, joy and happiness. Thank you for trusting us with your health this year.',
       wa:'256776004277',waLabel:'WhatsApp us',tel:'+256776004277',callLabel:'Call 0776 004 277',
       site:'https://petersmedicare.online',siteLabel:'Visit petersmedicare.online',
@@ -251,7 +251,8 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
   $('siteBtn').href = b.site;
   $('siteLabel').textContent = b.siteLabel;
   $('who').textContent = name || 'Friend';
-  if(sender){ $('fromName').textContent = sender; $('from').style.display='block'; }
+  var senderName = sender || b.sender || '';
+  if(senderName){ $('fromName').textContent = senderName; $('from').style.display='block'; }
   document.title = name ? (name+' wishing you a Merry Christmas') : 'A Christmas surprise is waiting for you';
 
   var icons=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 1114 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
@@ -330,18 +331,18 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
   var base = location.origin + location.pathname;
   var stored = '';
   try{ stored = localStorage.getItem('xmasSender')||''; }catch(e){}
-  $('senderInp').value = sender || stored || '';
+  $('senderInp').value = sender || b.sender || stored || '';
   var cards = [];
 
   function linkFor(nm){
     var u = base + '?n=' + encodeURIComponent(nm);
-    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,24);
+    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,40);
     if(s) u += '&s=' + encodeURIComponent(s);
     if(brandKey !== 'derycode') u += '&b=' + encodeURIComponent(brandKey);
     return u;
   }
   function msgFor(nm){
-    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,24);
+    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,40);
     return (s ? s + ' sent you a Christmas card' : 'A Christmas surprise is waiting for you') + '. Tap to open: ';
   }
   function parseNames(){
@@ -356,7 +357,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
     return out.slice(0,80);
   }
   function build(){
-    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,24);
+    var s = $('senderInp').value.replace(/[<>&"'`]/g,'').trim().slice(0,40);
     if(s){ try{ localStorage.setItem('xmasSender',s); }catch(e){} }
     var names = parseNames();
     if(!names.length){ toast('Type at least one name','\u26A0\uFE0F'); $('namesInp').focus(); return; }
