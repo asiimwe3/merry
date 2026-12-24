@@ -123,6 +123,12 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
  color:#d9ffe7;font-weight:700;font-size:13.6px;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;
  transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.25,1)}
 .pop.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.sponsor{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;padding:11px 14px;border-radius:999px;
+ border:1px dashed rgba(232,196,106,.45);background:rgba(232,196,106,.08);color:#f4e6c3;font-size:12.8px;font-weight:700;
+ text-decoration:none;letter-spacing:.02em}
+.sponsor:active{background:rgba(232,196,106,.16)}
+.sponsor .tag{font-size:9.6px;letter-spacing:.18em;text-transform:uppercase;color:#3d2a06;background:var(--gold);
+ border-radius:6px;padding:2px 6px;font-weight:800}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .mute{position:fixed;right:12px;top:12px;z-index:70;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
  background:rgba(0,0,0,.35);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
@@ -174,6 +180,10 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
         Send this to many people</button>
     </div>
+
+    <a class="sponsor" id="adLink" href="https://uplcm.com/4/12559493" target="_blank" rel="noopener nofollow sponsored">
+      <span class="tag">Ad</span> Open today&rsquo;s partner offer
+    </a>
 
     <p class="foot" id="foot">Wishing you a healthy &amp; happy 2026</p>
   </div>
